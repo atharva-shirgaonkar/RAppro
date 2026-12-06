@@ -85,3 +85,14 @@ def upgrade() -> None:
     op.create_index("ix_artwork_versions_uploaded_by", "artwork_versions", ["uploaded_by"])
     op.create_table(
         "annotations",
+        sa.Column("id", sa.Uuid(), nullable=False),
+        sa.Column("version_id", sa.Uuid(), nullable=False),
+        sa.Column("page_number", sa.Integer(), server_default="1", nullable=False),
+        sa.Column("x_percent", sa.Float(), nullable=False),
+        sa.Column("y_percent", sa.Float(), nullable=False),
+        sa.Column("pin_number", sa.Integer(), nullable=False),
+        sa.Column("body", sa.Text(), nullable=False),
+        sa.Column("status", sa.Enum("open", "resolved", name="annotation_status"), server_default="open", nullable=False),
+        sa.Column("created_by", sa.Uuid(), nullable=False),
+        sa.Column("resolved_by", sa.Uuid(), nullable=True),
+        sa.Column("resolved_at", sa.DateTime(timezone=True), nullable=True),
