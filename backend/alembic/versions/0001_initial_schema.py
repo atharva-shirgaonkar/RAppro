@@ -72,3 +72,16 @@ def upgrade() -> None:
         sa.Column("file_size", sa.BigInteger(), nullable=False),
         sa.Column("page_count", sa.Integer(), nullable=True),
         sa.Column("uploaded_by", sa.Uuid(), nullable=False),
+        sa.Column("change_notes", sa.Text(), nullable=True),
+        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=False),
+        sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=False),
+        sa.CheckConstraint("version_number >= 1", name="ck_artwork_versions_version_number_positive"),
+        sa.ForeignKeyConstraint(["artwork_id"], ["artworks.id"], ondelete="CASCADE"),
+        sa.ForeignKeyConstraint(["uploaded_by"], ["users.id"], ondelete="RESTRICT"),
+        sa.PrimaryKeyConstraint("id"),
+        sa.UniqueConstraint("artwork_id", "version_number", name="uq_artwork_version_number"),
+    )
+    op.create_index("ix_artwork_versions_artwork_id_version_number", "artwork_versions", ["artwork_id", "version_number"])
+    op.create_index("ix_artwork_versions_uploaded_by", "artwork_versions", ["uploaded_by"])
+    op.create_table(
+        "annotations",
