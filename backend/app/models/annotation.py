@@ -35,6 +35,6 @@ class Annotation(TimestampMixin, Base):
     status: Mapped[AnnotationStatus] = mapped_column(
         Enum(AnnotationStatus, name="annotation_status"), nullable=False, default=AnnotationStatus.open, server_default="open"
     )
-    created_by: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"), nullable=False)
-    resolved_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id"))
+    created_by: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"), nullable=False)
+    resolved_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
     resolved_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
