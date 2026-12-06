@@ -61,3 +61,14 @@ def upgrade() -> None:
     )
     op.create_index("ix_artworks_product_id", "artworks", ["product_id"])
     op.create_index("ix_artworks_created_by", "artworks", ["created_by"])
+    op.create_table(
+        "artwork_versions",
+        sa.Column("id", sa.Uuid(), nullable=False),
+        sa.Column("artwork_id", sa.Uuid(), nullable=False),
+        sa.Column("version_number", sa.Integer(), nullable=False),
+        sa.Column("file_key", sa.String(length=1024), nullable=False),
+        sa.Column("file_name", sa.String(length=255), nullable=False),
+        sa.Column("mime_type", sa.String(length=120), nullable=False),
+        sa.Column("file_size", sa.BigInteger(), nullable=False),
+        sa.Column("page_count", sa.Integer(), nullable=True),
+        sa.Column("uploaded_by", sa.Uuid(), nullable=False),
