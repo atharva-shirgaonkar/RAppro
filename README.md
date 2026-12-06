@@ -17,7 +17,17 @@ cd backend
 python -m venv .venv
 ```
 
-Activate it with `source .venv/bin/activate` on macOS/Linux or `.venv\Scripts\Activate.ps1` in PowerShell, then:
+Activate the environment with the command for your shell:
+
+```bash
+source .venv/bin/activate
+```
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+Install requirements:
 
 ```bash
 python -m pip install -r requirements.txt
@@ -25,17 +35,36 @@ python -m pip install -r requirements.txt
 
 Copy `.env.example` to `.env` and adjust values if needed. The defaults match `docker-compose.yml`.
 
+```powershell
+Copy-Item .env.example .env
+```
+
 ## Run migrations and server
 
 ```bash
-alembic upgrade head
+python -m alembic upgrade head
 uvicorn app.main:app --reload
 ```
+
+To verify that the initial migration can be cleanly removed and reapplied, run this from `backend` with PostgreSQL running:
+
+```bash
+python -m alembic downgrade base
+python -m alembic upgrade head
+```
+
+To check that the migration matches the models, generate an autogenerate revision:
+
+```bash
+python -m alembic revision --autogenerate -m "check model drift"
+```
+
+When there is no schema drift, the generated migration's `upgrade()` and `downgrade()` contain only `pass`. Remove that temporary revision afterward.
 
 The health endpoint is `http://localhost:8000/api/health`. It executes `SELECT 1` against PostgreSQL and returns `{"status":"ok","db":"connected"}` when connected.
 
 ## Run tests
 
 ```bash
-pytest
+python -m pytest
 ```
