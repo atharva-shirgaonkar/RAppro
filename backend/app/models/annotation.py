@@ -17,9 +17,10 @@ class AnnotationStatus(str, enum.Enum):
 class Annotation(TimestampMixin, Base):
     __tablename__ = "annotations"
     __table_args__ = (
-        CheckConstraint("x_percent >= 0 AND x_percent <= 100", name="ck_annotations_x_percent_range"),
-        CheckConstraint("y_percent >= 0 AND y_percent <= 100", name="ck_annotations_y_percent_range"),
-        Index("ix_annotations_version_id_pin_number", "version_id", "pin_number", unique=True),
+        CheckConstraint("x_percent BETWEEN 0 AND 100", name="ck_annotations_x_percent_range"),
+        CheckConstraint("y_percent BETWEEN 0 AND 100", name="ck_annotations_y_percent_range"),
+        CheckConstraint("page_number >= 1", name="ck_annotations_page_number_positive"),
+        UniqueConstraint("version_id", "pin_number", name="uq_annotations_version_pin_number"),
         Index("ix_annotations_created_by", "created_by"),
         Index("ix_annotations_resolved_by", "resolved_by"),
     )
