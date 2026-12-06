@@ -35,4 +35,4 @@ class Artwork(TimestampMixin, Base):
     status: Mapped[ArtworkStatus] = mapped_column(
         Enum(ArtworkStatus, name="artwork_status"), nullable=False, default=ArtworkStatus.draft, server_default="draft"
     )
-    created_by: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id"), nullable=False)
+    created_by: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"), nullable=False)
