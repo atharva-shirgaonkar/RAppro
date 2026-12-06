@@ -1,33 +1,3 @@
-from sqlalchemy.dialects import postgresql
-
-revision: str = "0001_initial"
-down_revision: Union[str, None] = None
-branch_labels: Union[str, Sequence[str], None] = None
-depends_on: Union[str, Sequence[str], None] = None
-
-
-def upgrade() -> None:
-    op.create_table("users",
-        sa.Column("id", sa.Uuid(), nullable=False), sa.Column("email", sa.String(length=320), nullable=False),
-        sa.Column("full_name", sa.String(length=255), nullable=False), sa.Column("hashed_password", sa.String(length=255), nullable=False),
-        sa.Column("role", sa.Enum("admin", "india_ra", "latam_ra", "africa_ra", name="user_role"), nullable=False),
-        sa.Column("timezone", sa.String(length=64), server_default="UTC", nullable=False), sa.Column("is_active", sa.Boolean(), server_default=sa.text("true"), nullable=False),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=False),
-        sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=False), sa.PrimaryKeyConstraint("id"), sa.UniqueConstraint("email"))
-    op.create_table("products", sa.Column("id", sa.Uuid(), nullable=False), sa.Column("name", sa.String(length=255), nullable=False),
-        sa.Column("code", sa.String(length=100), nullable=False), sa.Column("description", sa.Text(), nullable=True),
-        sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=False), sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=False),
-        sa.PrimaryKeyConstraint("id"), sa.UniqueConstraint("code"))
-    op.create_table("artworks", sa.Column("id", sa.Uuid(), nullable=False), sa.Column("product_id", sa.Uuid(), nullable=False),
-        sa.Column("title", sa.String(length=255), nullable=False), sa.Column("artwork_type", sa.Enum("carton", "leaflet", "label", "other", name="artwork_type"), nullable=False),
-        sa.Column("target_market", sa.String(length=120), nullable=False), sa.Column("language", sa.String(length=100), nullable=False),
-        sa.Column("status", sa.Enum("draft", "india_ra_review", "regional_ra_approved", "print_ready", name="artwork_status"), server_default="draft", nullable=False),
-        sa.Column("created_by", sa.Uuid(), nullable=False), sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=False),
-        sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=False), sa.ForeignKeyConstraint(["created_by"], ["users.id"]),
-        sa.ForeignKeyConstraint(["product_id"], ["products.id"], ondelete="CASCADE"), sa.PrimaryKeyConstraint("id"))
-    op.create_index("ix_artworks_product_id", "artworks", ["product_id"]); op.create_index("ix_artworks_created_by", "artworks", ["created_by"])
-    op.create_table("artwork_versions", sa.Column("id", sa.Uuid(), nullable=False), sa.Column("artwork_id", sa.Uuid(), nullable=False),
-        sa.Column("version_number", sa.Integer(), nullable=False), sa.Column("file_key", sa.String(length=1024), nullable=False), sa.Column("file_name", sa.String(length=255), nullable=False),
         sa.Column("mime_type", sa.String(length=120), nullable=False), sa.Column("file_size", sa.BigInteger(), nullable=False), sa.Column("page_count", sa.Integer(), nullable=True),
         sa.Column("uploaded_by", sa.Uuid(), nullable=False), sa.Column("change_notes", sa.Text(), nullable=True), sa.Column("created_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=False),
         sa.Column("updated_at", sa.DateTime(timezone=True), server_default=sa.text("now()"), nullable=False), sa.ForeignKeyConstraint(["artwork_id"], ["artworks.id"], ondelete="CASCADE"),
