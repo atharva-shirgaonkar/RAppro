@@ -10,3 +10,6 @@ from alembic import op
 import sqlalchemy as sa
 
 
+revision: str = '185e810fbfbe'
+down_revision: Union[str, None] = '0001_initial'
+branch_labels: Union[str, Sequence[str], None] = None
