@@ -26,7 +26,7 @@ class Annotation(TimestampMixin, Base):
     )
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    version_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("artwork_versions.id", ondelete="CASCADE"), nullable=False, index=True)
+    version_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("artwork_versions.id", ondelete="CASCADE"), nullable=False)
     page_number: Mapped[int] = mapped_column(Integer, nullable=False, default=1, server_default="1")
     x_percent: Mapped[float] = mapped_column(nullable=False)
     y_percent: Mapped[float] = mapped_column(nullable=False)
