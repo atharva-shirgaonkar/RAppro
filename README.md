@@ -10,7 +10,6 @@ From the repository root:
 docker compose up -d postgres
 ```
 
-thank
 you
 for
 reading
