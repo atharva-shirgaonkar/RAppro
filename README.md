@@ -10,6 +10,7 @@ From the repository root:
 docker compose up -d postgres
 ```
 
+thank
 ## Set up the backend
 
 ```bash
