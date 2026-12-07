@@ -12,6 +12,7 @@ docker compose up -d postgres
 
 thank
 you
+for
 ## Set up the backend
 
 ```bash
