@@ -78,6 +78,7 @@ The administrator can sign in at `POST /api/auth/login` using form fields `usern
 
 ## Run tests
 
+Tests use a separate PostgreSQL database named `ra_portal_test`. Create it once after starting Postgres:
 ```bash
 python -m pytest
 ```
