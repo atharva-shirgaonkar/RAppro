@@ -69,6 +69,7 @@ The health endpoint is `http://localhost:8000/api/health`. It executes `SELECT 1
 ## Bootstrap an administrator
 
 From the `backend` directory, create the first administrator. The CLI prompts for the password twice and never accepts it as a command-line argument:
+
 ## Run tests
 
 ```bash
