@@ -84,6 +84,7 @@ Tests use a separate PostgreSQL database named `ra_portal_test`. Create it once 
 docker compose exec postgres psql -U ra_portal -d postgres -c "CREATE DATABASE ra_portal_test"
 ```
 
+The `.env.example` file sets `TEST_DATABASE_URL` to that database. Pytest migrates it to the latest schema once per test session and clears its tables between tests. The test database must be dedicated to tests because those tables are truncated.
 ```bash
 python -m pytest
 ```
