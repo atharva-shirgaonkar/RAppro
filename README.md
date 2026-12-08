@@ -82,6 +82,7 @@ Tests use a separate PostgreSQL database named `ra_portal_test`. Create it once 
 
 ```powershell
 docker compose exec postgres psql -U ra_portal -d postgres -c "CREATE DATABASE ra_portal_test"
+```
 ```bash
 python -m pytest
 ```
