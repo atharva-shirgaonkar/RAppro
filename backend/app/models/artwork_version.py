@@ -12,7 +12,6 @@ class ArtworkVersion(TimestampMixin, Base):
     __table_args__ = (
         UniqueConstraint("artwork_id", "version_number", name="uq_artwork_version_number"),
         CheckConstraint("version_number >= 1", name="ck_artwork_versions_version_number_positive"),
-        Index("ix_artwork_versions_artwork_id_version_number", "artwork_id", "version_number"),
         Index("ix_artwork_versions_uploaded_by", "uploaded_by"),
     )
 
