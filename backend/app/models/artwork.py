@@ -27,7 +27,7 @@ class Artwork(TimestampMixin, Base):
     __table_args__ = (Index("ix_artworks_product_id", "product_id"), Index("ix_artworks_created_by", "created_by"))
 
     id: Mapped[uuid.UUID] = mapped_column(Uuid(as_uuid=True), primary_key=True, default=uuid.uuid4)
-    product_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("products.id", ondelete="CASCADE"), nullable=False)
+    product_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("products.id", ondelete="RESTRICT"), nullable=False)
     title: Mapped[str] = mapped_column(String(255), nullable=False)
     artwork_type: Mapped[ArtworkType] = mapped_column(Enum(ArtworkType, name="artwork_type"), nullable=False)
     target_market: Mapped[str] = mapped_column(String(120), nullable=False)
