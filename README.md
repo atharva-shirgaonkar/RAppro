@@ -75,6 +75,7 @@ python -m app.scripts.create_admin --email admin@example.com --full-name "Portal
 ```
 
 The administrator can sign in at `POST /api/auth/login` using form fields `username` (email) and `password`.
+
 ## Run tests
 
 ```bash
