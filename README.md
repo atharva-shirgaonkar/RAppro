@@ -74,6 +74,7 @@ From the `backend` directory, create the first administrator. The CLI prompts fo
 python -m app.scripts.create_admin --email admin@example.com --full-name "Portal Admin"
 ```
 
+The administrator can sign in at `POST /api/auth/login` using form fields `username` (email) and `password`.
 ## Run tests
 
 ```bash
