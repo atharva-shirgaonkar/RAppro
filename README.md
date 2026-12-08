@@ -10,6 +10,7 @@ From the repository root:
 docker compose up -d postgres
 ```
 This is
+the
 
 ## Set up the backend
 
