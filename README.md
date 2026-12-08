@@ -80,6 +80,7 @@ The administrator can sign in at `POST /api/auth/login` using form fields `usern
 
 Tests use a separate PostgreSQL database named `ra_portal_test`. Create it once after starting Postgres:
 
+```powershell
 ```bash
 python -m pytest
 ```
