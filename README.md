@@ -72,6 +72,7 @@ From the `backend` directory, create the first administrator. The CLI prompts fo
 
 ```powershell
 python -m app.scripts.create_admin --email admin@example.com --full-name "Portal Admin"
+```
 ## Run tests
 
 ```bash
