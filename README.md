@@ -40,6 +40,8 @@ Copy `.env.example` to `.env` and adjust values if needed. The defaults match `d
 Copy-Item .env.example .env
 ```
 
+Set a long, unique `SECRET_KEY` in `.env` before running with an `APP_ENV` other than `development`. The app refuses to start in other environments if the key is still the placeholder or shorter than 32 characters.
+
 ## Run migrations and server
 
 ```bash
