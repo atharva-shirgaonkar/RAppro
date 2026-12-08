@@ -67,6 +67,7 @@ When there is no schema drift, the generated migration's `upgrade()` and `downgr
 The health endpoint is `http://localhost:8000/api/health`. It executes `SELECT 1` against PostgreSQL and returns `{"status":"ok","db":"connected"}` when connected.
 
 ## Bootstrap an administrator
+
 ## Run tests
 
 ```bash
