@@ -100,3 +100,4 @@ else
 and 
  am 
  i 
+ not 
