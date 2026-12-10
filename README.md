@@ -88,7 +88,6 @@ The `.env.example` file sets `TEST_DATABASE_URL` to that database. Pytest migrat
 ```bash
 python -m pytest
 da
-da
 sd
 asd
 a
